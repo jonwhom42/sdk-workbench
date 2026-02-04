@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "types": ["chrome"],
+    "paths": {
+      "@workbench/types": ["../../packages/types/src"],
+      "@workbench/sdk-bridge": ["../../packages/sdk-bridge/src"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

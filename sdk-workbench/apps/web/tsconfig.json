@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@workbench/types": ["../../packages/types/src"],
+      "@workbench/sdk-bridge": ["../../packages/sdk-bridge/src"],
+      "@workbench/mock-api": ["../../packages/mock-api/src"],
+      "@workbench/ai-assistant": ["../../packages/ai-assistant/src"],
+      "@workbench/ui": ["../../packages/ui-components/src"]
+    },
+    "jsx": "preserve",
+    "allowJs": true,
+    "incremental": true
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

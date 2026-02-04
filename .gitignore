@@ -1,0 +1,145 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+.turbo/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# SDK docs (keep in workspace but don't commit if proprietary)
+# SDK-docs/
+```
+
+---
+
+### Step 5: Verify Your Folder Structure
+
+After these steps, your folder should look like this:
+```
+sdkTesting/
+├── .vscode/
+│   └── settings.json
+├── SDK-docs/
+│   ├── (all the .doc files)
+├── .env.example
+├── .gitignore
+├── CLAUDE.md                          ← Renamed from template
+├── SDK_WORKBENCH_API_REQUIREMENTS.md
+├── SDK_WORKBENCH_CLAUDE_CODE_PROMPTS.md
+├── SDK_WORKBENCH_CLAUDE_CODE_SETUP.md
+└── SDK_WORKBENCH_PROJECT_OVERVIEW.md
+```
+
+---
+
+### Step 6: Open Claude Code
+
+**Method 1 - Keyboard Shortcut:**
+- Press `Ctrl + Shift + P` (Command Palette)
+- Type "Claude" 
+- Select **"Claude: Open Chat"** or **"Claude: New Conversation"**
+
+**Method 2 - Sidebar:**
+- Look for the Claude icon in the left sidebar (should look like the Anthropic logo)
+- Click it to open the Claude panel
+
+**Method 3 - If you don't see Claude:**
+- Go to Extensions (Ctrl + Shift + X)
+- Search for "Claude" or "Anthropic"
+- Make sure it's installed and enabled
+- You may need to authenticate with your Anthropic account
+
+---
+
+### Step 7: Verify Claude Code Can See Your Files
+
+Once Claude Code is open, test that it can see your workspace:
+
+**Type this test prompt:**
+```
+Can you see the files in my workspace? Please list what you can see, especially the CLAUDE.md file.
+```
+
+Claude should respond confirming it can see your files and has read the CLAUDE.md context.
+
+---
+
+### Step 8: Your First Real Prompt
+
+Now you're ready! Open `SDK_WORKBENCH_CLAUDE_CODE_PROMPTS.md` and copy the **Phase 0.1** prompt.
+
+**But first, add this preamble to give Claude full context:**
+```
+I'm starting a new project called SDK Workbench. 
+
+Before we begin, please:
+1. Read the CLAUDE.md file in my workspace root for project context
+2. Note that I have SDK documentation files in the SDK-docs/ folder that describe the Verint Unified WebSDK
+
+Project documents available:
+- SDK_WORKBENCH_CLAUDE_CODE_PROMPTS.md - Contains all development prompts
+- SDK_WORKBENCH_API_REQUIREMENTS.md - API specifications for future use
+- SDK_WORKBENCH_PROJECT_OVERVIEW.md - Project summary
+
+Now, let's begin with Phase 0: Project Initialization.
+
+[PASTE THE PHASE 0.1 PROMPT FROM SDK_WORKBENCH_CLAUDE_CODE_PROMPTS.md HERE]
+```
+
+---
+
+## Quick Checklist Before Prompting
+
+| Step | Status |
+|------|--------|
+| ☐ | `CLAUDE_MD_TEMPLATE.md` renamed to `CLAUDE.md` |
+| ☐ | `.vscode/settings.json` created |
+| ☐ | `.env.example` created |
+| ☐ | `.gitignore` created |
+| ☐ | `git init` run |
+| ☐ | Claude Code extension open |
+| ☐ | Verified Claude can see workspace files |
+
+---
+
+## Troubleshooting
+
+**Claude Code not installed?**
+1. Open Extensions (Ctrl + Shift + X)
+2. Search for "Claude" by Anthropic
+3. Click Install
+4. Reload VS Code
+5. Sign in with your Anthropic account
+
+**Claude doesn't see CLAUDE.md?**
+- Make sure the file is named exactly `CLAUDE.md` (case-sensitive)
+- Make sure it's in the workspace root, not in a subfolder
+- Try closing and reopening the Claude chat
+
+**Want to keep SDK-docs separate?**
+The SDK documentation (.doc files) are reference material. Claude Code can read them if needed, but they won't automatically be included in context. You can reference them in prompts like:
+```
+Please read SDK-docs/Unified+WebSDK+-+Rules+Engine.doc for context on how stories work.
